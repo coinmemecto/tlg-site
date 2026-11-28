@@ -95,13 +95,16 @@ function pfpBounds(body){
  const cx=(left+right)/2;
  return {side:Math.min(side,3.05*headW),left:cx-side/2,top:top-0.02*side};
 }
+// Full body: shrink tall figures (around the feet) so the hat/hair never covers the $TLG sign at the top of the scene.
+const FEET=1944,CEIL=390;
+function fullScale(body){let top=HT[body].top;for(const key of [S.hat,S.hair,S.hair==="cornrows"?"cornrows_front":S.hair+"_front"]){if(!key||key==="none")continue;const R=RS(key,body);if(R)top=Math.min(top,R.s*R.t.y+R.y)}return top>=CEIL?1:(FEET-CEIL)/(FEET-top)}
 function render(){
  const fx=fig.getContext("2d");fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,2048,2048+OFF);fx.setTransform(1,0,0,1,0,OFF);draw(fx,S.body);fx.setTransform(1,0,0,1,0,0);
  const p=$("pfp").getContext("2d");p.clearRect(0,0,512,512);bg(p,512);
  const c=pfpBounds(S.body);p.imageSmoothingQuality="high";p.drawImage(fig,c.left,c.top+OFF,c.side,c.side,0,0,512,512);
  const f=$("full").getContext("2d");f.clearRect(0,0,512,512);bg(f,512);
  if(S.bg===4){const q=HT[S.body],side=2.9*q.w,top=q.top-0.16*side;f.imageSmoothingQuality="high";f.drawImage(fig,q.cx-side/2,top+OFF,side,side,0,0,512,512)}
- else f.drawImage(fig,0,OFF,2048,2048,0,0,512,512);
+ else{const s0=fullScale(S.body);if(s0<1){const cx=HT[S.body].cx;f.imageSmoothingQuality="high";f.drawImage(fig,0,OFF,2048,2048,256-cx*s0/4,FEET*(1-s0)/4,512*s0,512*s0)}else f.drawImage(fig,0,OFF,2048,2048,0,0,512,512)}
  const lc=$("lineup"),lx=lc.getContext("2d");lx.fillStyle="#1d1d20";lx.fillRect(0,0,lc.width,lc.height);
  const tx=lineupCanvas.getContext("2d");const original={...S};
  B.forEach(([n],i)=>{
