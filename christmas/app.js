@@ -7,8 +7,8 @@ const EYES=[["none","None"],["eyes_1","Sleepy"],["eyes_2","Shades"],["eyes_3","S
 const TOPS_M=[["none","Tank"],["xm_sweater_black","Black $TLG sweater"],["xm_sweater_snowman","Snowman sweater"],["xm_sweater_reindeer","Reindeer sweater"],["xm_sweater_gingerbread","Gingerbread sweater"],["xm_sweater_red","Red snowflake sweater"]];
 const BOTTOMS_M=[["none","Boxers"],["m_baggy_jeans","Baggy jeans"],["m_work_jeans","Work jeans"]];
 const TOPS_F=[["none","Tank"],["xf_sweater_candycane","Candy cane crop"],["xf_sweater_pink","Pink Fair Isle"],["xf_sweater_cream","Cream turtleneck"],["xf_sweater_offshoulder","Red off-shoulder"],["xf_sweater_tree","Gold tree crop"]];
-const BOTTOMS_F=[["none","Shorts"],["xf_pants_sparkle_a","Holly leggings"],["xf_pants_sparkle_b","Holly vine leggings"],["xf_pants_plaid","Plaid pants"],["xf_pants_pj","Candy cane joggers"],["xf_pants_flare","Snowflake flares"],["xf_pants_velvet","Red velvet pants"]];
-const SHOES_M=[["none","Barefoot"]];
+const BOTTOMS_F=[["none","Shorts"],["xf_pants_sparkle_a","Holly leggings"],["xf_pants_sparkle_b","Holly vine leggings"],["xf_pants_plaid","Plaid pants"],["xf_pants_pj","Candy cane joggers"],["xf_pants_flare","Snowflake flares"],["xf_pants_velvet","Red velvet pants"],["xf_pants_reindeer","Reindeer PJ pants"]];
+const SHOES_M=[["none","Barefoot"],["xm_boots_work","Tan work boots"],["xm_sneakers","Christmas high-tops"]];
 const SHOES_F=[["none","Barefoot"],["xf_boots_tan","Tan fuzzy boots"],["xf_boots_black","Black fuzzy boots"],["xf_boots_knit","Knit knee-highs"]];
 const G=()=>S.body[0]==="f";const TOPS_L=()=>G()?TOPS_F:TOPS_M,BOTTOMS_L=()=>G()?BOTTOMS_F:BOTTOMS_M,SHOES_L=()=>G()?SHOES_F:SHOES_M;
 const ITEMS=[["none","Nothing"]];
